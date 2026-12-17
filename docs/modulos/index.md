@@ -32,6 +32,10 @@ depende de você ter lido a anterior.
 
 - [09 · Registro e nuance](09-registro-nuance/index.md) — formal, neutro, informal
 
+## Consolidação
+
+- [10 · Pronomes, leitura e concordância](10-pronomes-leitura/index.md) — referências, concordância e leitura guiada
+
 ---
 
 !!! info "Estrutura de cada módulo"

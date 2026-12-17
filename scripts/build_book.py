@@ -39,11 +39,11 @@ NOME_PROJETO = yaml.safe_load(
 )["name"]
 
 WIKILINK = re.compile(r"\[\[(\d{12})(?:\|([^\]]+))?\]\]")
-BLOCO_HTML = re.compile(r"<div class=\"flashcards\".*?</div>\s*$", re.S | re.M)
+BLOCO_HTML = re.compile(r'<div class="flashcards".*</div>\s*(?=#{2,6} |\Z)', re.S)
 AUDIO = re.compile(r"<audio[^>]*>.*?</audio>", re.S)
 RESPOSTA = re.compile(r'^\?\?\?\+? +\w+ +"Resposta"\n((?:(?: {4}.*)?\n)+)', re.M)
 # !!! note "Título" seguido do corpo indentado em 4 espaços
-ADMONITION = re.compile(r'^(?:!!!|\?\?\?)\+? +\w+(?: +"([^"]*)")?\n((?:(?: {4}.*)?\n)+)', re.M)
+ADMONITION = re.compile(r'^(?:!!!|\?\?\?)\+? +(\w+)(?: +"([^"]*)")?\n((?:(?: {4}.*)?\n)+)', re.M)
 # === "Rótulo" (pymdownx.tabbed) seguido do corpo indentado em 4 espaços
 ABA = re.compile(r'^=== +"([^"]*)"\n((?:(?: {4}.*)?\n)+)', re.M)
 
@@ -125,11 +125,19 @@ def extrair_gabarito(corpo: str, prefixo: str) -> tuple[str, list[str]]:
 def adaptar(corpo: str, notas: dict, caminho: Path, prefixo: str) -> tuple[str, list[str]]:
     # 1. Cartões viráveis -> tabela
     if caminho.name == "flashcards.md":
+        corpo = re.sub(
+            r'Clique no cartão.*?\n    `poetry run python scripts/export_anki.py`',
+            "Tente responder antes de consultar a coluna Resposta. Para revisar "
+            "com repetição espaçada, use o baralho no Anki.",
+            corpo,
+            flags=re.S,
+        )
+        corpo = re.sub(r'\+\+([^+]+)\+\+', r'**\1**', corpo)
         corpo = BLOCO_HTML.sub(tabela_flashcards(caminho), corpo)
 
     # 2. Áudio -> link do episódio
     corpo = AUDIO.sub(
-        f"> :material-headphones: **Ouça este episódio** no canal *{NOME_PROJETO}* "
+        f"> **Ouça este episódio** no canal *{NOME_PROJETO}* "
         "no YouTube (o link está na página do módulo no site).",
         corpo,
     )
@@ -159,10 +167,17 @@ def adaptar(corpo: str, notas: dict, caminho: Path, prefixo: str) -> tuple[str, 
     #    Precisa remover a indentação de 4 espaços do corpo, senão o pandoc
     #    interpreta o bloco inteiro como código.
     def admoestacao(m: re.Match) -> str:
-        titulo, corpo_adm = m.group(1), m.group(2)
-        linhas = ["> **" + titulo + "**", ">"] if titulo else []
+        tipo, titulo, corpo_adm = m.group(1), m.group(2), m.group(3)
+        # Os rótulos do Material são específicos da tela; no livro, damos a
+        # cada bloco um nome legível e preservamos títulos autorais.
+        rotulos = {"abstract": "Objetivos", "tip": "Dica", "warning": "Atenção",
+                   "note": "Nota", "info": "Para saber mais"}
+        rotulo = titulo or rotulos.get(tipo, tipo.capitalize())
+        linhas = ["> **" + rotulo + "**", ">"]
         for linha in corpo_adm.splitlines():
             linhas.append("> " + linha[4:] if linha.strip() else ">")
+        while linhas and linhas[-1] == ">":
+            linhas.pop()
         return "\n".join(linhas) + "\n\n"
 
     corpo = ADMONITION.sub(admoestacao, corpo)
@@ -172,7 +187,7 @@ def adaptar(corpo: str, notas: dict, caminho: Path, prefixo: str) -> tuple[str, 
     #     opções aparecem uma após a outra, em sequência de leitura.
     def desdobrar_aba(m: re.Match) -> str:
         rotulo, corpo_aba = m.group(1), m.group(2)
-        linhas = ["**" + rotulo + "**", ""]
+        linhas = ["#### " + rotulo, ""]
         for linha in corpo_aba.splitlines():
             linhas.append(linha[4:] if linha.strip() else "")
         return "\n".join(linhas) + "\n\n"
@@ -261,9 +276,21 @@ def pandoc(manuscrito: Path, formato: str) -> None:
 
     elif formato == "pdf":
         # Formato de impressão sob demanda / venda direta em PDF.
-        comando += ["--pdf-engine=xelatex", "-V", "mainfont=DejaVu Serif",
-                    "-V", "geometry:margin=2.5cm", "-V", "fontsize=11pt",
-                    "-V", "linestretch=1.15"]
+        comando += [
+            "--pdf-engine=xelatex",
+            "-V", "documentclass=book",
+            "-V", "mainfont=DejaVu Serif",
+            "-V", "sansfont=DejaVu Sans",
+            "-V", "monofont=DejaVu Sans Mono",
+            "-V", "geometry:a5paper,inner=2.2cm,outer=1.8cm,top=2cm,bottom=2cm",
+            "-V", "fontsize=11pt",
+            "-V", "linestretch=1.2",
+            "-V", "colorlinks=true",
+            "-V", "linkcolor=livroAzul",
+            "-V", "urlcolor=livroAzul",
+            "-V", "toccolor=livroTinta",
+            "--include-in-header", str(RAIZ / "livro" / "pdf-header.tex"),
+        ]
 
     elif formato == "docx":
         # Não é para venda — é para revisão humana: mandar para um editor,

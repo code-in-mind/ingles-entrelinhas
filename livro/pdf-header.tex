@@ -1,0 +1,15 @@
+\definecolor{livroAzul}{HTML}{315B7D}
+\definecolor{livroTinta}{HTML}{203C56}
+
+\usepackage{titlesec}
+\usepackage{etoolbox}
+\titleformat{\chapter}[display]
+  {\normalfont\sffamily\bfseries\color{livroTinta}}
+  {\Large\chaptername\ \thechapter}{.6em}{\Huge}
+\titleformat{\section}
+  {\normalfont\sffamily\bfseries\Large\color{livroTinta}}
+  {\thesection}{.6em}{}
+\titleformat{\subsection}
+  {\normalfont\sffamily\bfseries\large\color{livroTinta}}
+  {\thesubsection}{.6em}{}
+\AtBeginEnvironment{quote}{\small\color{livroTinta}}

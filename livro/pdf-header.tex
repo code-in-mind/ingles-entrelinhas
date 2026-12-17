@@ -1,8 +1,20 @@
 \definecolor{livroAzul}{HTML}{315B7D}
 \definecolor{livroTinta}{HTML}{203C56}
+\usepackage{graphicx}
 
 \usepackage{titlesec}
 \usepackage{etoolbox}
+\usepackage{fancyhdr}
+\usepackage{framed}
+
+\renewcommand{\maketitle}{%
+  \newgeometry{margin=0pt}
+  \thispagestyle{empty}
+  \noindent\includegraphics[width=\paperwidth,height=\paperheight]{livro/imagens/capa.png}
+  \clearpage
+  \restoregeometry
+}
+
 \titleformat{\chapter}[display]
   {\normalfont\sffamily\bfseries\color{livroTinta}}
   {\Large\chaptername\ \thechapter}{.6em}{\Huge}
@@ -12,4 +24,16 @@
 \titleformat{\subsection}
   {\normalfont\sffamily\bfseries\large\color{livroTinta}}
   {\thesubsection}{.6em}{}
-\AtBeginEnvironment{quote}{\small\color{livroTinta}}
+\colorlet{shadecolor}{livroAzul!8}
+\renewenvironment{quote}
+  {\begin{shaded}\begingroup\small\color{livroTinta}\ignorespaces}
+  {\unskip\endgroup\end{shaded}}
+
+\setlength{\headheight}{14pt}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[LE]{\small\nouppercase{\leftmark}}
+\fancyhead[RO]{\small\nouppercase{\rightmark}}
+\fancyfoot[C]{\color{livroAzul}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{livroAzul}\leaders\hrule height \headrulewidth\hfill}}

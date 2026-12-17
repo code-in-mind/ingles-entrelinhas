@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 430" role="img" aria-labelledby="t d">
+  <title id="t">Uma ação em andamento interrompida por outro evento</title><desc id="d">A linha do past continuous é cruzada por um evento no simple past.</desc>
+  <rect width="1200" height="430" rx="28" fill="#f4f7f5"/>
+  <text x="70" y="82" fill="#203c56" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="700">DUAS PERSPECTIVAS DO PASSADO</text>
+  <path d="M110 215 H1090" stroke="#93a9b7" stroke-width="5" stroke-linecap="round"/>
+  <path d="M180 215 H880" stroke="#315b7d" stroke-width="26" stroke-linecap="round"/>
+  <path d="M180 215 H880" stroke="#b7d0d4" stroke-width="8" stroke-linecap="round"/>
+  <path d="M710 135 V300" stroke="#c47747" stroke-width="9"/>
+  <path d="M710 130 L690 165 H730 Z" fill="#c47747"/>
+  <circle cx="180" cy="215" r="13" fill="#315b7d"/><circle cx="880" cy="215" r="13" fill="#315b7d"/>
+  <text x="245" y="180" fill="#203c56" font-family="DejaVu Serif, serif" font-size="26" font-style="italic">was walking home</text>
+  <text x="735" y="145" fill="#9a542e" font-family="DejaVu Serif, serif" font-size="25" font-weight="700">noticed a box</text>
+  <text x="100" y="275" fill="#59697a" font-family="DejaVu Sans, sans-serif" font-size="18">ação em andamento · past continuous</text>
+  <text x="760" y="275" fill="#59697a" font-family="DejaVu Sans, sans-serif" font-size="18">evento · simple past</text>
+  <text x="93" y="365" fill="#315b7d" font-family="DejaVu Serif, serif" font-size="26">Mara was walking home when she noticed a box.</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 520" role="img" aria-labelledby="t d">
+  <title id="t">Como escolher uma forma comum de futuro em inglês</title><desc id="d">Horário, compromisso, intenção e decisão imediata.</desc>
+  <rect width="1200" height="520" rx="28" fill="#f4f7f5"/>
+  <text x="60" y="78" fill="#203c56" font-family="DejaVu Sans, sans-serif" font-size="29" font-weight="700">ESCOLHA PELO QUE VOCÊ QUER DIZER</text>
+  <g font-family="DejaVu Sans, sans-serif">
+    <rect x="50" y="120" width="530" height="160" rx="20" fill="#e5edf3"/>
+    <rect x="620" y="120" width="530" height="160" rx="20" fill="#e5eee8"/>
+    <rect x="50" y="315" width="530" height="160" rx="20" fill="#f4ecd9"/>
+    <rect x="620" y="315" width="530" height="160" rx="20" fill="#f2e6e1"/>
+    <circle cx="95" cy="165" r="22" fill="#315b7d"/><path d="M95 151 V166 L106 173" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+    <text x="135" y="171" fill="#203c56" font-size="23" font-weight="700">HORÁRIO FIXO</text>
+    <text x="85" y="225" fill="#315b7d" font-family="DejaVu Serif, serif" font-size="24">The train leaves at six.</text>
+    <text x="85" y="258" fill="#59697a" font-size="17">simple present</text>
+
+    <rect x="660" y="145" width="42" height="38" rx="5" fill="#4e8067"/><path d="M669 137 V153 M693 137 V153 M660 160 H702" stroke="white" stroke-width="4"/>
+    <text x="725" y="171" fill="#203c56" font-size="23" font-weight="700">COMPROMISSO</text>
+    <text x="655" y="225" fill="#315b7d" font-family="DejaVu Serif, serif" font-size="24">We're meeting at six.</text>
+    <text x="655" y="258" fill="#59697a" font-size="17">present continuous</text>
+
+    <path d="M88 377 C105 350 125 350 145 377 S185 404 205 377" fill="none" stroke="#a77b37" stroke-width="6"/>
+    <text x="225" y="366" fill="#203c56" font-size="23" font-weight="700">INTENÇÃO</text>
+    <text x="85" y="421" fill="#315b7d" font-family="DejaVu Serif, serif" font-size="24">I'm going to apply.</text>
+    <text x="85" y="453" fill="#59697a" font-size="17">plano que já existia</text>
+
+    <path d="M665 385 H700 M687 372 L700 385 L687 398" fill="none" stroke="#a6533d" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="725" y="366" fill="#203c56" font-size="23" font-weight="700">DECISÃO NA HORA</text>
+    <text x="655" y="421" fill="#315b7d" font-family="DejaVu Serif, serif" font-size="24">I'll get the door.</text>
+    <text x="655" y="453" fill="#59697a" font-size="17">decisão tomada ao falar</text>
+  </g>
+</svg>

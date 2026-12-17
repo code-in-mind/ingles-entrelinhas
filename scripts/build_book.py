@@ -22,6 +22,8 @@ O que ele faz, na ordem:
 from __future__ import annotations
 
 import argparse
+from html import unescape
+import os
 import re
 import subprocess
 from pathlib import Path
@@ -39,13 +41,21 @@ NOME_PROJETO = yaml.safe_load(
 )["name"]
 
 WIKILINK = re.compile(r"\[\[(\d{12})(?:\|([^\]]+))?\]\]")
-BLOCO_HTML = re.compile(r'<div class="flashcards".*</div>\s*(?=#{2,6} |\Z)', re.S)
+ABERTURA_FLASHCARDS = re.compile(r'<div\b(?=[^>]*\bclass="flashcards")[^>]*>', re.I)
+TAG_DIV = re.compile(r'</?div\b[^>]*>', re.I)
 AUDIO = re.compile(r"<audio[^>]*>.*?</audio>", re.S)
 RESPOSTA = re.compile(r'^\?\?\?\+? +\w+ +"Resposta"\n((?:(?: {4}.*)?\n)+)', re.M)
 # !!! note "Título" seguido do corpo indentado em 4 espaços
 ADMONITION = re.compile(r'^(?:!!!|\?\?\?)\+? +(\w+)(?: +"([^"]*)")?\n((?:(?: {4}.*)?\n)+)', re.M)
 # === "Rótulo" (pymdownx.tabbed) seguido do corpo indentado em 4 espaços
 ABA = re.compile(r'^=== +"([^"]*)"\n((?:(?: {4}.*)?\n)+)', re.M)
+
+IMAGENS_CAPITULO = {
+    "01-fundacoes": ("frase", "Uma frase em inglês combina sujeito, verbo e complemento."),
+    "02-rotina-presente": ("presente", "Hábitos, ações em andamento e compromissos futuros."),
+    "03-passado": ("passado", "Uma ação em andamento pode servir de cenário para um evento concluído."),
+    "04-futuro": ("futuro", "Horários, compromissos, intenções e decisões usam formas diferentes."),
+}
 
 
 # ---------------------------------------------------------------- utilidades
@@ -110,6 +120,35 @@ def tabela_flashcards(caminho_md: Path) -> str:
     return "\n".join(linhas)
 
 
+def converter_flashcards_html(corpo: str, caminho_md: Path) -> str:
+    """Substitui cada contêiner de cartões HTML inteiro por uma tabela."""
+    tabela = tabela_flashcards(caminho_md)
+    while (abertura := ABERTURA_FLASHCARDS.search(corpo)) is not None:
+        profundidade = 0
+        fim = None
+        for tag in TAG_DIV.finditer(corpo, abertura.start()):
+            profundidade += -1 if tag.group().startswith("</") else 1
+            if profundidade == 0:
+                fim = tag.end()
+                break
+        if fim is None:
+            # Mesmo HTML incompleto não deve vazar como código no livro.
+            corpo = corpo[:abertura.start()] + tabela + corpo[abertura.end():]
+        else:
+            corpo = corpo[:abertura.start()] + tabela + corpo[fim:]
+    return corpo
+
+
+def limpar_html_residual(corpo: str) -> str:
+    """Remove marcação de tela que não tenha sido transformada antes."""
+    corpo = re.sub(r'<!--.*?-->', '', corpo, flags=re.S)
+    corpo = re.sub(r'<br\s*/?>', '\n', corpo, flags=re.I)
+    corpo = re.sub(r'</?(?:strong|b)\b[^>]*>', '**', corpo, flags=re.I)
+    corpo = re.sub(r'</?(?:em|i)\b[^>]*>', '*', corpo, flags=re.I)
+    corpo = re.sub(r'</?[A-Za-z][A-Za-z0-9-]*(?:\s+[^<>]*?)?\s*/?>', '', corpo)
+    return unescape(corpo)
+
+
 def extrair_gabarito(corpo: str, prefixo: str) -> tuple[str, list[str]]:
     """Tira as respostas do meio do exercício e guarda para o fim do capítulo."""
     respostas: list[str] = []
@@ -133,7 +172,7 @@ def adaptar(corpo: str, notas: dict, caminho: Path, prefixo: str) -> tuple[str, 
             flags=re.S,
         )
         corpo = re.sub(r'\+\+([^+]+)\+\+', r'**\1**', corpo)
-        corpo = BLOCO_HTML.sub(tabela_flashcards(caminho), corpo)
+        corpo = converter_flashcards_html(corpo, caminho)
 
     # 2. Áudio -> link do episódio
     corpo = AUDIO.sub(
@@ -194,6 +233,9 @@ def adaptar(corpo: str, notas: dict, caminho: Path, prefixo: str) -> tuple[str, 
 
     corpo = ABA.sub(desdobrar_aba, corpo)
 
+    # Última barreira para evitar que tags de apresentação apareçam no miolo.
+    corpo = limpar_html_residual(corpo)
+
     return corpo, respostas
 
 
@@ -212,6 +254,11 @@ def montar() -> Path:
         if modulo != modulo_atual:
             modulo_atual = modulo
             pedacos.append(f"\n\n# {fm.get('title', modulo)}\n")
+            if modulo in IMAGENS_CAPITULO:
+                arquivo_img, legenda = IMAGENS_CAPITULO[modulo]
+                pedacos.append(
+                    f"\n![{legenda}](../imagens/{arquivo_img}.png){{width=100%}}\n"
+                )
             corpo = re.sub(r"^# .*\n", "", corpo, count=1)
         else:
             # Subpáginas (exercícios, flashcards) viram seções do capítulo:
@@ -263,6 +310,7 @@ def pandoc(manuscrito: Path, formato: str) -> None:
         str(RAIZ / "livro" / "metadata.yaml"),
         str(manuscrito),
         "--from", "markdown+pipe_tables+header_attributes",
+        "--resource-path", os.pathsep.join((str(SAIDA), str(RAIZ))),
         "--toc", "--toc-depth=2",
         "--top-level-division=chapter",
         "--lua-filter", str(RAIZ / "livro" / "filtros" / "livro.lua"),
@@ -272,13 +320,17 @@ def pandoc(manuscrito: Path, formato: str) -> None:
     if formato == "epub":
         # Formato principal de venda: Kindle (KDP aceita EPUB desde 2022),
         # Google Play Books, Apple Books, Kobo.
-        comando += ["--css", str(RAIZ / "livro" / "epub.css")]
+        comando += [
+            "--css", str(RAIZ / "livro" / "epub.css"),
+            "--epub-cover-image", str(RAIZ / "livro" / "imagens" / "capa.png"),
+        ]
 
     elif formato == "pdf":
         # Formato de impressão sob demanda / venda direta em PDF.
         comando += [
             "--pdf-engine=xelatex",
             "-V", "documentclass=book",
+            "-V", "classoption=oneside",
             "-V", "mainfont=DejaVu Serif",
             "-V", "sansfont=DejaVu Sans",
             "-V", "monofont=DejaVu Sans Mono",

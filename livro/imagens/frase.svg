@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 390" role="img" aria-labelledby="t d">
+  <title id="t">A estrutura básica da frase em inglês</title><desc id="d">Uma frase precisa de sujeito, verbo e complemento.</desc>
+  <rect width="1200" height="390" rx="28" fill="#f4f7f5"/>
+  <g font-family="DejaVu Sans, sans-serif" text-anchor="middle">
+    <rect x="55" y="60" width="300" height="265" rx="22" fill="#e4eee9"/>
+    <rect x="450" y="60" width="300" height="265" rx="22" fill="#e7edf4"/>
+    <rect x="845" y="60" width="300" height="265" rx="22" fill="#f5ecd8"/>
+    <text x="205" y="125" fill="#245b4f" font-size="23" font-weight="700" letter-spacing="2">SUJEITO</text>
+    <text x="600" y="125" fill="#315b7d" font-size="23" font-weight="700" letter-spacing="2">VERBO</text>
+    <text x="995" y="125" fill="#936a2c" font-size="23" font-weight="700" letter-spacing="2">COMPLEMENTO</text>
+    <text x="205" y="230" fill="#203c56" font-family="DejaVu Serif, serif" font-size="58" font-weight="700">I</text>
+    <text x="600" y="230" fill="#203c56" font-family="DejaVu Serif, serif" font-size="58" font-weight="700">am</text>
+    <text x="995" y="230" fill="#203c56" font-family="DejaVu Serif, serif" font-size="48" font-weight="700">ready</text>
+    <text x="205" y="282" fill="#59697a" font-size="18">quem faz / está</text>
+    <text x="600" y="282" fill="#59697a" font-size="18">ação ou estado</text>
+    <text x="995" y="282" fill="#59697a" font-size="18">informação adicional</text>
+    <path d="M370 195 H430 M415 180 L430 195 L415 210" fill="none" stroke="#8aa0ad" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M765 195 H825 M810 180 L825 195 L810 210" fill="none" stroke="#8aa0ad" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

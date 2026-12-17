@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 470" role="img" aria-labelledby="t d">
+  <title id="t">Três maneiras de falar do presente</title><desc id="d">Hábito, ação em andamento e compromisso futuro.</desc>
+  <rect width="1200" height="470" rx="28" fill="#f4f7f5"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <rect x="24" y="24" width="360" height="422" rx="22" fill="#e4eee9"/>
+    <rect x="420" y="24" width="360" height="422" rx="22" fill="#e7edf4"/>
+    <rect x="816" y="24" width="360" height="422" rx="22" fill="#f5ecd8"/>
+    <text x="58" y="95" fill="#245b4f" font-size="27" font-weight="700">HÁBITO</text>
+    <text x="58" y="145" fill="#243047" font-size="25">Simple present</text>
+    <text x="58" y="235" fill="#315b7d" font-family="DejaVu Serif, serif" font-size="28" font-weight="700">Maya walks</text>
+    <text x="58" y="278" fill="#315b7d" font-family="DejaVu Serif, serif" font-size="28">to work every day.</text>
+    <path d="M62 350 H330" stroke="#75a18d" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="105" cy="350" r="12" fill="#245b4f"/><circle cx="195" cy="350" r="12" fill="#245b4f"/><circle cx="285" cy="350" r="12" fill="#245b4f"/>
+    <text x="58" y="405" fill="#59697a" font-size="18">algo que se repete</text>
+
+    <text x="454" y="95" fill="#315b7d" font-size="27" font-weight="700">AGORA</text>
+    <text x="454" y="145" fill="#243047" font-size="25">Present continuous</text>
+    <text x="454" y="235" fill="#315b7d" font-family="DejaVu Serif, serif" font-size="28" font-weight="700">Maya is walking</text>
+    <text x="454" y="278" fill="#315b7d" font-family="DejaVu Serif, serif" font-size="28">to work right now.</text>
+    <path d="M458 350 H726" stroke="#8da8c0" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="590" cy="350" r="18" fill="#315b7d"/><path d="M590 320 V380" stroke="#fff" stroke-width="3"/>
+    <text x="454" y="405" fill="#59697a" font-size="18">em andamento ou temporário</text>
+
+    <text x="850" y="95" fill="#936a2c" font-size="27" font-weight="700">COMBINADO</text>
+    <text x="850" y="145" fill="#243047" font-size="25">Present continuous</text>
+    <text x="850" y="235" fill="#315b7d" font-family="DejaVu Serif, serif" font-size="28" font-weight="700">Maya is meeting</text>
+    <text x="850" y="278" fill="#315b7d" font-family="DejaVu Serif, serif" font-size="28">us tomorrow.</text>
+    <path d="M854 350 H1122" stroke="#c7a55e" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="1085" cy="350" r="15" fill="#a77b37"/>
+    <text x="850" y="405" fill="#59697a" font-size="18">um arranjo já combinado</text>
+  </g>
+</svg>

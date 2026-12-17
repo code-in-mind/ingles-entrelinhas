@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1400 1980" role="img" aria-labelledby="title desc">
+  <title id="title">Capa do livro Inglês Entrelinhas</title>
+  <desc id="desc">Um livro aberto forma caminhos entre palavras em português e inglês.</desc>
+  <defs>
+  </defs>
+  <rect width="1400" height="1980" fill="#102d43"/>
+  <circle cx="1190" cy="250" r="245" fill="#83b8a4" opacity=".12"/>
+  <circle cx="115" cy="1570" r="205" fill="#e5b968" opacity=".1"/>
+  <path d="M0 1070 C310 930 410 1240 690 1090 S1120 900 1400 1040" fill="none" stroke="#b6d7c5" stroke-width="3" opacity=".25"/>
+  <path d="M0 1115 C310 975 410 1285 690 1135 S1120 945 1400 1085" fill="none" stroke="#b6d7c5" stroke-width="2" opacity=".16"/>
+
+  <text x="130" y="185" fill="#e5bd72" font-family="DejaVu Sans, sans-serif" font-size="24" font-weight="700" letter-spacing="4">UM CAMINHO PELO INGLÊS</text>
+  <text x="125" y="350" fill="#fffaf0" font-family="DejaVu Serif, Georgia, serif" font-size="100" font-weight="700">Inglês</text>
+  <text x="125" y="465" fill="#fffaf0" font-family="DejaVu Serif, Georgia, serif" font-size="100" font-weight="700">Entrelinhas</text>
+  <rect x="130" y="515" width="130" height="7" rx="3" fill="#e5bd72"/>
+  <text x="130" y="590" fill="#d9e8df" font-family="DejaVu Sans, sans-serif" font-size="34">Do A1 ao C1, uma ideia de cada vez</text>
+
+  <ellipse cx="700" cy="1150" rx="510" ry="120" fill="#081e2d" opacity=".45"/>
+  <path d="M190 850 Q430 760 690 900 L690 1370 Q445 1235 190 1340 Z" fill="#fffaf0" stroke="#d8c6a1" stroke-width="8"/>
+  <path d="M710 900 Q970 760 1210 850 L1210 1340 Q955 1235 710 1370 Z" fill="#f3ead8" stroke="#d8c6a1" stroke-width="8"/>
+  <path d="M700 900 L700 1370" stroke="#c2ad84" stroke-width="10"/>
+  <path d="M220 910 Q450 835 650 935 M220 985 Q445 910 650 1010 M220 1060 Q445 985 650 1085 M220 1135 Q445 1060 650 1160 M220 1210 Q445 1135 650 1235" fill="none" stroke="#8ca9a4" stroke-width="8" stroke-linecap="round" opacity=".82"/>
+  <path d="M750 935 Q955 835 1180 910 M750 1010 Q955 910 1180 985 M750 1085 Q955 985 1180 1060 M750 1160 Q955 1060 1180 1135 M750 1235 Q955 1135 1180 1210" fill="none" stroke="#8ca9a4" stroke-width="8" stroke-linecap="round" opacity=".82"/>
+  <text x="280" y="890" fill="#315b7d" font-family="DejaVu Serif, Georgia, serif" font-size="42" font-style="italic">hello</text>
+  <text x="920" y="890" fill="#315b7d" font-family="DejaVu Serif, Georgia, serif" font-size="42" font-style="italic">olá</text>
+
+  <path d="M300 1500 C430 1420 520 1590 650 1500 S880 1420 1010 1500" fill="none" stroke="#e5bd72" stroke-width="5"/>
+  <circle cx="300" cy="1500" r="13" fill="#e5bd72"/><circle cx="650" cy="1500" r="13" fill="#e5bd72"/><circle cx="1010" cy="1500" r="13" fill="#e5bd72"/>
+  <text x="250" y="1570" fill="#e9eee8" font-family="DejaVu Sans, sans-serif" font-size="23">palavras</text>
+  <text x="585" y="1570" fill="#e9eee8" font-family="DejaVu Sans, sans-serif" font-size="23">sentido</text>
+  <text x="965" y="1570" fill="#e9eee8" font-family="DejaVu Sans, sans-serif" font-size="23">fluência</text>
+
+  <text x="130" y="1800" fill="#fffaf0" font-family="DejaVu Sans, sans-serif" font-size="28" font-weight="600">Lorena de Castro · Gabriel Dornas</text>
+  <text x="130" y="1850" fill="#b9d1c7" font-family="DejaVu Sans, sans-serif" font-size="20" letter-spacing="3">GRAMÁTICA · LEITURA · PRÁTICA</text>
+</svg>

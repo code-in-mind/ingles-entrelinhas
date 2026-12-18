@@ -10,18 +10,42 @@ nivel: C1
     - Escolher o tom certo para cada situação
     - Perceber a diferença entre o que foi dito e o que foi sugerido
 
-!!! warning "Módulo em construção"
-    O esqueleto está pronto; o conteúdo entra conforme as notas forem
-    escritas. Use `scripts/new_note.py` para criar cada nota e depois
-    costure-as aqui.
+## A mesma ideia, tons diferentes
 
-## Temas
+O registro muda com a situação, a relação entre as pessoas e o meio. `Could
+you send me the file?` soa mais gentil que `Send me the file`, embora ambas
+possam ser adequadas em contextos diferentes. Em mensagens formais, contrações
+podem ser menos frequentes; em conversas, são comuns. Não existe uma única
+forma “correta” fora de contexto: pense em quem vai ler ou ouvir.
 
-- Formal, neutro e informal: a mesma ideia em três roupas
-- Hedging: `it seems`, `arguably`, `tends to` — como discordar sem brigar
-- Inversão e ênfase: `Never have I seen...`
-- Ironia, understatement e o humor britânico
-- Inglês escrito para trabalho: e-mail, relatório, apresentação
+## Atenuar uma afirmação
+
+Expressões como `it seems`, `probably`, `may` e `tends to` limitam o grau de
+certeza e podem deixar uma afirmação mais cuidadosa: `The change may improve
+access`. Compare com `The change will improve access`, que apresenta a
+previsão com mais certeza. Em inglês, como em português, o tom depende da
+frase e da situação.
+
+## Expressões idiomáticas
+
+Uma expressão idiomática pode ter sentido diferente da soma literal das
+palavras: `a piece of cake` pode significar “muito fácil”; `once in a blue
+moon`, “muito raramente”. O contexto ajuda a perceber se a leitura literal
+faz sentido. Aprenda a expressão inteira, o tom e um exemplo de uso; evite
+traduzir cada palavra separadamente.
+
+## Marcadores de discurso
+
+Marcadores ajudam a organizar a conversa e o texto. `Actually` pode
+introduzir uma correção (“na verdade”); `by the way` pode abrir um assunto
+relacionado; `in other words` reformula uma ideia; `anyway` pode retomar o
+fio ou encerrar um assunto. O efeito exato muda conforme posição, entonação
+e relação entre as pessoas.
+
+Ironia e humor dependem muito do contexto compartilhado e da entonação. Se a
+leitura literal parece incompatível com a situação, observe exagero,
+contraste e reação dos interlocutores antes de concluir que a frase é
+literal.
 
 ## Notas deste módulo
 

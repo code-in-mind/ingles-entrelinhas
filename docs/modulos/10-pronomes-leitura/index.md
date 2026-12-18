@@ -99,7 +99,28 @@ substantivo e se o grupo está definido:
 (mais três semanas). Para substantivo plural, use `other books`, não
 `anothers books`.
 
-## 6. Concordância entre sujeito e verbo
+`This` e `these` apontam normalmente para algo próximo; `that` e `those`,
+para algo mais distante. Use `this/that` com singular ou incontável e
+`these/those` com plural: `this chair`, `those chairs`, `that information`.
+
+## 6. Quantidade e determinantes
+
+Palavras de quantidade ajudam a entender a que grupo uma frase se refere.
+Escolha-as considerando se o substantivo é contável e se está no singular ou
+plural — veja [01 · Fundações](../01-fundacoes/index.md#contavel-ou-incontavel).
+
+| Palavra | Uso frequente | Exemplo |
+| --- | --- | --- |
+| `many` | contáveis no plural | How **many** books do you have? |
+| `much` | incontáveis | We don't have **much** time. |
+| `a few` / `a little` | alguma quantidade | There are **a few** seats. / Add **a little** salt. |
+| `some` / `any` | quantidade não especificada | I bought **some** fruit. / Is there **any** milk? |
+| `most` / `all` | maioria / totalidade | **Most** people agreed. / **All** the doors are open. |
+
+Esses padrões são tendências, não fórmulas sem exceção: `some` também é
+comum em ofertas e pedidos (`Would you like some tea?`).
+
+## 7. Concordância entre sujeito e verbo
 
 No simple present, a maioria dos verbos recebe `-s` com `he`, `she` e `it`:
 `The shop opens at nine.` Com `I`, `you`, `we` e `they`, use a forma básica:
@@ -119,7 +140,51 @@ Com `there is/are`, o verbo concorda com o que vem depois:
 `each` e `someone` são singulares na concordância formal: `Each of the rooms
 has a window.`
 
-## 7. Leitura, vocabulário e pronúncia
+## 8. Conectores e estrutura da frase
+
+Conjunções ligam palavras, grupos de palavras ou orações. A relação que
+estabelecem ajuda a acompanhar uma explicação:
+
+| Relação | Conectores | Exemplo |
+| --- | --- | --- |
+| Adição | `and`, `also` | The room is bright **and** quiet. |
+| Contraste | `but`, `although`, `however` | **Although** it was late, we stayed. |
+| Alternativa | `or` | Would you like tea **or** coffee? |
+| Causa | `because`, `since` | We left **because** the shop was closing. |
+| Resultado | `so`, `therefore` | The road was closed, **so** we took a different route. |
+
+Uma frase pode juntar uma oração principal a outra que dá razão, condição,
+tempo ou contraste. Em `I'll call you when I arrive`, a oração com `when`
+acrescenta o momento; em `If it rains, we'll stay inside`, a oração com
+`if` apresenta uma condição. Ao ler, identifique primeiro quem faz o quê e
+depois veja como as orações se conectam.
+
+### Preposições em expressões de tempo e lugar
+
+Preposições indicam relações e muitas vezes fazem parte de uma expressão
+que é melhor aprender por inteiro. Para tempo, `at` aparece em horários
+(`at six`), `on` em dias e datas (`on Friday`, `on 12 May`) e `in` em meses,
+anos e períodos do dia (`in July`, `in 2025`, `in the morning`). Para lugar,
+`at` destaca um ponto (`at the entrance`), `in` um espaço ou área (`in the
+room`, `in Brazil`) e `on` uma superfície (`on the shelf`). São padrões
+frequentes; expressões fixas e o sentido da frase também influenciam a
+escolha. Compare [for e since](../../notas/202609161502-for-vs-since.md)
+para falar de duração e ponto inicial.
+
+## 9. Palavras novas: cognatos e formação
+
+Palavras parecidas com o português podem ajudar: `important`, `different`,
+`possible`. Mas semelhança não garante significado. `Actually` costuma
+significar “na verdade”; `pretend`, “fingir”; `parents`, “pais”. Confirme a
+hipótese com a frase inteira e com o papel da palavra nela.
+
+Prefixos e sufixos também dão pistas. `Un-` pode indicar negação (`unhappy`),
+`re-` repetição (`rewrite`), `-ness` costuma formar substantivos (`kindness`)
+e `-able` pode formar adjetivos (`readable`). Essas partes ajudam a formular
+uma hipótese de sentido, mas não são uma tradução automática: confira o uso
+no contexto.
+
+## 10. Leitura, vocabulário e pronúncia
 
 Leia este texto original uma vez para entender a situação geral. Depois leia
 novamente e marque os pronomes e as expressões que indicam lugar e sequência.

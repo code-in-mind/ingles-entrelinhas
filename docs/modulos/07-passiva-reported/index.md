@@ -10,17 +10,46 @@ nivel: B2
     - Escrever em registro impessoal
     - Relatar o que outra pessoa disse
 
-!!! warning "Módulo em construção"
-    O esqueleto está pronto; o conteúdo entra conforme as notas forem
-    escritas. Use `scripts/new_note.py` para criar cada nota e depois
-    costure-as aqui.
+## Voz ativa e voz passiva
 
-## Temas
+Na ativa, o sujeito realiza a ação: `The team repaired the bridge`. Na
+passiva, o sujeito recebe a ação: `The bridge was repaired`. Forme a passiva
+com uma forma de `be` + particípio passado. O tempo aparece em `be`; o
+particípio permanece: `is made`, `was made`, `will be made`.
 
-- Voz passiva: quando o "quem fez" não importa (ou não convém dizer)
-- Passiva em textos técnicos e acadêmicos
-- Reported speech e o recuo dos tempos verbais
-- Verbos de relato: `say`, `tell`, `claim`, `point out`
+A passiva é útil quando o resultado importa mais que quem realizou a ação,
+quando o agente é desconhecido ou quando é evidente pelo contexto. Se for
+importante, acrescente `by`: `The mural was painted by local students`.
+
+## Relatar o que alguém disse
+
+Use `say` para introduzir uma fala sem objeto de pessoa (`She said that she
+was tired`) e `tell` normalmente com a pessoa (`She told us that she was
+tired`). Em relatos sobre uma fala passada, pronomes e expressões de tempo
+podem mudar para refletir o novo ponto de vista: `“I am busy today,” Leo
+said` pode virar `Leo said (that) he was busy that day`.
+
+O recuo do tempo verbal é comum quando o verbo de relato está no passado,
+mas não é uma troca automática em toda situação. Se a informação ainda é
+verdadeira ou o contexto mantém a referência temporal, outras escolhas podem
+ser naturais. Confira quem está falando, quando e sobre qual momento.
+
+| Fala direta | Relato possível |
+| --- | --- |
+| `“I work here,” Ana said.` | Ana said (that) she worked there. |
+| `“We have finished,” they said.` | They said (that) they had finished. |
+| `“I will call,” Jo said.` | Jo said (that) she would call. |
+
+## Pratique
+
+1. Reescreva na passiva: `The volunteers cleaned the beach.`
+2. Relate: `“I need help,” Ravi said.`
+3. Escolha: `Mia (said / told) us that the shop was closed.`
+
+???+ note "Respostas possíveis"
+    1. The beach was cleaned (by the volunteers).
+    2. Ravi said (that) he needed help.
+    3. told
 
 ## Notas deste módulo
 

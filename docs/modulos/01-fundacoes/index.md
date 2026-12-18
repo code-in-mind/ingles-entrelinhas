@@ -11,6 +11,7 @@ podcast: podcasts/ep01-why-english-feels-hard.md
     - Dizer quem você é, o que faz e de onde vem
     - Usar `am`, `is`, `are` sem pensar
     - Escolher entre `a`, `an` e `the` pelo som, não pelo chute
+    - Distinguir nomes contáveis e incontáveis em frases simples
 
 ## A frase mais curta do inglês
 
@@ -43,6 +44,24 @@ O segundo tropeço do A1 é o artigo. `a` ou `an` não se decide olhando a
 palavra escrita — se decide **falando** a palavra em voz alta: [[202609161610]].
 
 > **a** university, **an** hour, **an** MBA
+
+Use `a/an` com um substantivo contável singular ainda não identificado:
+`a notebook`, `an orange`. Use `the` quando quem fala e quem ouve sabem de
+qual pessoa ou coisa se trata: `Please close the door` (a porta que está
+ali). Com plurais e incontáveis em sentido geral, normalmente não usamos
+artigo: `Books can be expensive`; `Water is essential`. Compare com um caso
+específico: `The books on this table are mine`; `The water in this bottle is
+cold`.
+
+### Contável ou incontável?
+
+Substantivos contáveis aceitam número e plural (`one chair`, `three chairs`).
+Substantivos incontáveis normalmente não recebem `a/an` nem plural nesse
+sentido: `information`, `advice`, `furniture`. Para contar, use uma unidade:
+`a piece of advice`, `two bottles of water`. Alguns nomes podem ser contáveis
+ou incontáveis conforme o sentido: `I had some cake` (uma porção) e
+`I baked a cake` (um bolo inteiro). Ao aprender um substantivo novo, guarde
+uma frase junto com ele.
 
 ## Se apresentando
 

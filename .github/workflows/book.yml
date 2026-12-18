@@ -1,11 +1,12 @@
 name: Gerar o livro
+run-name: Livro · ${{ github.ref_name }} · ${{ github.run_number }}
 
 # Quando este workflow roda:
 #
-# 1. Automaticamente, a cada push na main.
-#    -> gera EPUB + PDF + DOCX e anexa como "artefato" do workflow,
-#       baixável na aba Actions por 90 dias. Bom para conferir a cada
-#       mudança, sem precisar rodar nada localmente.
+# 1. Automaticamente, a cada push em qualquer branch e em cada pull request
+#    para main.
+#    -> gera EPUB + PDF + DOCX a partir do conteúdo daquela atualização e
+#       anexa como "artefato" do workflow, baixável na aba Actions por 90 dias.
 #
 # 2. Quando você cria uma tag de versão (ex.: v1.0.0, v1.1.0).
 #    -> além de gerar os três formatos, publica uma GitHub Release com
@@ -23,12 +24,14 @@ name: Gerar o livro
 
 on:
   push:
-    branches: [main]
+    branches: ["**"]
     tags: ["v*"]
+  pull_request:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
-  contents: write   # necessário só para anexar arquivos numa Release
+  contents: read
 
 jobs:
   build-book:
@@ -55,13 +58,24 @@ jobs:
           sudo apt-get update -qq
           sudo apt-get install -y --no-install-recommends \
             pandoc texlive-xetex texlive-fonts-recommended texlive-latex-extra \
-            texlive-lang-portuguese lmodern
+            texlive-lang-portuguese lmodern poppler-utils
 
       - name: Gerar flashcards a partir do YAML
         run: poetry run python scripts/build_flashcards.py
 
       - name: Montar o livro (EPUB + PDF + DOCX)
         run: poetry run python scripts/build_book.py --all
+
+      - name: Conferir o formato do PDF
+        shell: bash
+        run: |
+          pdfinfo livro/saida/livro.pdf | grep -F 'Page size: 419.53 x 595.28 pts (A5)'
+          quantidade_imagens=$(pdfimages -list livro/saida/livro.pdf | awk '$1 ~ /^[0-9]+$/ { total++ } END { print total+0 }')
+          if [ "$quantidade_imagens" -lt 4 ]; then
+            echo "PDF sem as ilustrações dos capítulos: encontradas $quantidade_imagens imagens."
+            exit 1
+          fi
+          echo "PDF em A5 com $quantidade_imagens imagens incorporadas."
 
       - name: Guardar como artefato do workflow
         uses: actions/upload-artifact@v4
@@ -73,10 +87,21 @@ jobs:
             livro/saida/livro.docx
           retention-days: 90
 
-      # Só roda quando o push é de uma tag (ex.: v1.0.0) — cria a edição
-      # oficial, pública, com link fixo para baixar.
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: build-book
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Baixar os formatos gerados
+        uses: actions/download-artifact@v4
+        with:
+          name: livro
+          path: livro/saida
+
+      # Só roda para uma tag (ex.: v1.0.0) e publica a edição oficial.
       - name: Publicar GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
         uses: softprops/action-gh-release@v2
         with:
           files: |

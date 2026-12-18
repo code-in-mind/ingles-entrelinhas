@@ -67,15 +67,34 @@ jobs:
         run: poetry run python scripts/build_book.py --all
 
       - name: Conferir o formato do PDF
-        shell: bash
         run: |
-          pdfinfo livro/saida/livro.pdf | grep -F 'Page size: 419.53 x 595.28 pts (A5)'
-          quantidade_imagens=$(pdfimages -list livro/saida/livro.pdf | awk '$1 ~ /^[0-9]+$/ { total++ } END { print total+0 }')
-          if [ "$quantidade_imagens" -lt 4 ]; then
-            echo "PDF sem as ilustrações dos capítulos: encontradas $quantidade_imagens imagens."
-            exit 1
-          fi
-          echo "PDF em A5 com $quantidade_imagens imagens incorporadas."
+          python3 - <<'PY'
+          import re
+          import subprocess
+
+          pdf = "livro/saida/livro.pdf"
+          info = subprocess.check_output(["pdfinfo", pdf], text=True)
+          match = re.search(r"Page size:\s*([\d.]+) x ([\d.]+) pts", info)
+          if not match:
+              raise SystemExit("Não foi possível identificar o tamanho das páginas do PDF.")
+
+          width, height = map(float, match.groups())
+          if abs(width - 419.53) > 3 or abs(height - 595.28) > 3:
+              raise SystemExit(f"O PDF saiu fora do padrão A5: {width} x {height} pts.")
+
+          listing = subprocess.check_output(["pdfimages", "-list", pdf], text=True)
+          image_count = sum(
+              len(parts) > 2 and parts[0].isdigit() and parts[2] == "image"
+              for line in listing.splitlines()
+              for parts in [line.split()]
+          )
+          if image_count < 4:
+              raise SystemExit(
+                  f"PDF sem as ilustrações dos capítulos: encontradas {image_count} imagens."
+              )
+
+          print(f"PDF conferido: A5, {image_count} imagens incorporadas.")
+          PY
 
       - name: Guardar como artefato do workflow
         uses: actions/upload-artifact@v4

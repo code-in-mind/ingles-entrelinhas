@@ -69,3 +69,30 @@ gabarito junto.
     Modelo: *I'm Ana. I'm an engineer. I'm from Salvador.*
     Confira três coisas: todo sujeito presente, todo `to be` conjugado,
     e o artigo antes da profissão.
+
+## E. Perguntas, posse e existência
+
+**11.** Transforme em pergunta: `They are from Chile.`
+
+??? tip "Resposta"
+    **Are they from Chile?** Com `to be`, o verbo vai antes do sujeito.
+
+**12.** Complete: `___ she work here?`
+
+??? tip "Resposta"
+    **Does** — com `she`, use `does`; `work` permanece na forma básica.
+
+**13.** Complete com a palavra de posse adequada: `We have a new teacher. ___ name is Jo.`
+
+??? tip "Resposta"
+    **Our** — posse concorda com quem possui; `we` corresponde a `our`.
+
+**14.** Complete: `___ (There is / There are) three windows in the room.`
+
+??? tip "Resposta"
+    **There are** — `three windows` está no plural.
+
+**15.** Corrija: `I have 18 years.`
+
+??? tip "Resposta"
+    **I am 18 (years old).** Idade é expressa com `be` em inglês.

@@ -24,13 +24,16 @@ mantém um fio ligando aquilo ao presente.
 
 ## O teste prático
 
-Se a frase tem um **tempo fechado** — `yesterday`, `in 2015`, `last week`,
-`when I was a child` —, é Past Simple. Não existe "I have gone yesterday":
-`yesterday` já fechou a porta que o Present Perfect tenta manter aberta.
+Se a frase tem um **tempo fechado** — `yesterday`, `in 2015`, `last week` —,
+use Past Simple: `I went yesterday`, não `I have gone yesterday`. A expressão
+apresenta aquele momento como encerrado, então não usamos Present Perfect
+para ligar o evento diretamente ao presente.
 
-Se a frase tem `since`, `for`, `already`, `yet`, `ever`, `never`, `so far`,
-é Present Perfect. Essas palavras existem justamente para marcar o fio aberto.
-A dupla `for`/`since` é a que mais confunde: [[202609161502]].
+`Since`, `for`, `already`, `yet`, `ever`, `never` e `so far` aparecem com
+frequência no Present Perfect, mas nenhuma palavra escolhe o tempo sozinha.
+`Since` também pode introduzir uma oração no passado (`since I moved here`);
+considere o sentido e o ponto de vista da frase. A dupla `for`/`since` é a
+que mais confunde: [[202609161502]].
 
 ## Por que o português atrapalha aqui
 

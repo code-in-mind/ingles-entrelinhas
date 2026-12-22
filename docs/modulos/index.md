@@ -21,7 +21,7 @@ depende de você ter lido a anterior.
 ## B1 — Ligando os tempos
 
 - [05 · Present Perfect](05-present-perfect/index.md) — o passado que continua
-- [06 · Condicionais](06-condicionais/index.md) — zero, first, second, third
+- [06 · Condicionais](06-condicionais/index.md) — fatos, possibilidades e hipóteses (zero a third conditional)
 
 ## B2 — Inglês real
 
